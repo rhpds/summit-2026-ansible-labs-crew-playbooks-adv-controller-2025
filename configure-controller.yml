@@ -3,6 +3,13 @@
   hosts: localhost
   become: false
   gather_facts: false
+  vars:
+    managed_nodes:
+      - node1
+      - node2
+    ssh_username: "root"
+    ssh_key_file: "~/.ssh/id_rsa"
+    scm_url: http://gitea:3000/student/playbooks-adv-controller.git
   tasks:
   - name: Create an inventory
     ansible.controller.inventory:
@@ -13,18 +20,15 @@
       name: "{{  item }}"
       inventory: Lab inventory
       state: present
-    loop:
-      - node1.<LABID>.internal
-      - node2.<LABID>.internal
-      - node3.<LABID>.internal
+    loop: "{{ managed_nodes }}"
   - name: Machine Credentials
     ansible.controller.credential:
       name: Lab Credentials
       credential_type: Machine
       organization: Default
       inputs:
-        username: ec2-user
-        ssh_key_data: "{{ lookup('file', '~/.ssh/<LABID>key.pem' ) }}"
+        username: "{{ ssh_username }}"
+        ssh_key_data: "{{ lookup('file', ssh_key_file ) }}"
   - name: Lab Project
     ansible.controller.project:
       name: Lab Project
@@ -33,4 +37,4 @@
       scm_update_on_launch: True
       scm_delete_on_update: True
       scm_type: git
-      scm_url: https://gitlab.com/ansible-labs-crew/playbooks-adv-controller.git
+      scm_url: "{{ scm_url }}"
