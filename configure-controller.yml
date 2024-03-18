@@ -4,12 +4,14 @@
   become: false
   gather_facts: false
   vars:
+    guid: "{{ lookup('ansible.builtin.env', 'GUID') }}"
     managed_nodes:
-      - node1
-      - node2
-    ssh_username: "root"
-    ssh_key_file: "~/.ssh/id_rsa"
-    scm_url: http://gitea:3000/student/playbooks-adv-controller.git
+      - node1.{{ guid }}.internal
+      - node2.{{ guid }}.internal
+      - node3.{{ guid }}.internal
+    ssh_username: "ec2-user"
+    ssh_key_file: "{{ '~/.ssh/' ~ guid ~ 'key.pem' }}"
+    scm_url: https://gitlab.com/ansible-labs-crew/playbooks-adv-controller.git
   tasks:
   - name: Create an inventory
     ansible.controller.inventory:
