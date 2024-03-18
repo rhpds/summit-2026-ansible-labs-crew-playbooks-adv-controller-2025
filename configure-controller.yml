@@ -11,7 +11,8 @@
       - node3.{{ guid }}.internal
     ssh_username: "ec2-user"
     ssh_key_file: "{{ '~/.ssh/' ~ guid ~ 'key.pem' }}"
-    scm_url: https://gitlab.com/ansible-labs-crew/playbooks-adv-controller.git
+    scm1_url: https://gitlab.com/ansible-labs-crew/playbooks-ops.git
+    scm2_url: https://gitlab.com/ansible-labs-crew/playbooks-dev.git
   tasks:
   - name: Create an inventory
     ansible.controller.inventory:
@@ -31,12 +32,43 @@
       inputs:
         username: "{{ ssh_username }}"
         ssh_key_data: "{{ lookup('file', ssh_key_file ) }}"
-  - name: Lab Project
+  - name: Create Webops Project
     ansible.controller.project:
-      name: Lab Project
+      name: Webops Git Repo
       organization: Default
       state: present
       scm_update_on_launch: True
       scm_delete_on_update: True
       scm_type: git
-      scm_url: "{{ scm_url }}"
+      scm_url: "{{ scm1_url }}"
+- name: Create Webdev Project
+    ansible.controller.project:
+      name: Webdev Git Repo
+      organization: Default
+      state: present
+      scm_update_on_launch: True
+      scm_delete_on_update: True
+      scm_type: git
+      scm_url: "{{ scm2_url }}"
+- name: Create Web Infra Template
+    ansible.controller.job_template:
+      name: Web Infra Deploy
+      organization: Default
+      state: present
+      inventory: Lab inventory
+      become_enabled: True
+      playbook: web_infrastructure.yml
+      project: Webops Git Repo
+      credential: Lab Credentials
+      limit: node3.{{ guid }}.internal
+- name: Create Web Dev Template
+    ansible.controller.job_template:
+      name: Web App Deploy
+      organization: Default
+      state: present
+      inventory: Lab inventory
+      become_enabled: True
+      playbook: install_node_app.yml
+      project: Webdev Git Repo
+      credential: Lab Credentials
+      limit: node3.{{ guid }}.internal
