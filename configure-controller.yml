@@ -23,6 +23,7 @@
       name: "{{  item }}"
       inventory: Lab inventory
       state: present
+      enabled: True
     loop: "{{ managed_nodes }}"
   - name: Machine Credentials
     ansible.controller.credential:
