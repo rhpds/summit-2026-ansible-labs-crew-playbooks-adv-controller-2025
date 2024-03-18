@@ -48,15 +48,18 @@
       state: present
       scm_update_on_launch: True
       scm_delete_on_update: True
-      scm_type: git        scm_url: "{{ scm2_url }}"
+      scm_type: git       
+      scm_url: "{{ scm2_url }}"
   - name: Create Web Infra Template
     ansible.controller.job_template:
       name: Web Infra Deploy
-      organization: Default        state: present
+      organization: Default       
+      state: present
       inventory: Lab inventory
       become_enabled: True
       playbook: web_infrastructure.yml
-      project: Webops Git Repo        credential: Lab Credentials
+      project: Webops Git Repo 
+      credential: Lab Credentials
       limit: node3.{{ guid }}.internal
   - name: Create Web Dev Template
     ansible.controller.job_template:
