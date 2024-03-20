@@ -20,14 +20,34 @@
     "_meta":{
         "hostvars":{
             "cloud1.cloud.example.com":{
-                "type":"web"
+                "type":"web",
+                "architecture":"x86_64"
             },
             "cloud2.cloud.example.com":{
-                "type":"database"
+                "type":"database",
+                "architecture":"arm"
             },
             "cloud3.cloud.example.com":{
-                "type":"database"
+                "type":"database",
+                "architecture":"x86_64"
+            },
+            "cloud4.prod.cloud.example.com":{
+                "type":"web",
+                "architecture":"arm"
+            },
+            "cloud5.prod.cloud.example.com":{
+                "type":"web",
+                "architecture":"x86_64"
+            },
+            "cloud6.dev.cloud.example.com":{
+                "type":"web",
+                "architecture":"arm"
+            },
+            "cloud7.dev.cloud.example.com":{
+                "type":"web",
+                "architecture":"x86_64"
             }
+
         }
     }
 }
