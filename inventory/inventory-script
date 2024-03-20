@@ -7,4 +7,3 @@ elif [ "$1" == "--host" ]; then
 else
     echo "{ }"
 fi
-
