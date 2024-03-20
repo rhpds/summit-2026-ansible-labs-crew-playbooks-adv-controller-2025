@@ -9,6 +9,14 @@
             "var1": true
         }
     },
+    "all":{
+        "hosts":[
+            "cloud4.prod.cloud.example.com",
+            "cloud5.prod.cloud.example.com",
+            "cloud6.dev.cloud.example.com",
+            "cloud7.dev.cloud.example.com"
+        ]
+    },
     "_meta":{
         "hostvars":{
             "cloud1.cloud.example.com":{
