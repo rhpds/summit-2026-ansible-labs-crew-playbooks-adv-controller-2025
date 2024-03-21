@@ -1,7 +1,7 @@
 #!/bin/bash
 
 if [ "$1" == "--list" ] ; then
-    curl -sS https://gitlab.com/ansible-labs-crew/playbooks-adv-controller/-/raw/main/constructed-inventory/inventory_list
+    curl -sS https://gitlab.com/ansible-labs-crew/playbooks-adv-controller/-/blob/main/inventory/inventory_list
 elif [ "$1" == "--host" ]; then
     echo '{"_meta": {"hostvars": {}}}'
 else
