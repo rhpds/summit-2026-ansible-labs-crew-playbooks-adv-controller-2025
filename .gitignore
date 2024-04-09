@@ -1,0 +1,7 @@
+# ignore Vim temporary and backup files
+.*.swp
+*~
+
+# ignore ansible-navigator output
+*.log
+*-artifact-*.json
