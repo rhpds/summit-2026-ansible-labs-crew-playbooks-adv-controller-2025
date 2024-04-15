@@ -8,7 +8,6 @@
     managed_nodes:
       - node1.{{ guid }}.internal
       - node2.{{ guid }}.internal
-      - node3.{{ guid }}.internal
     ssh_username: "ec2-user"
     ssh_key_file: "{{ '~/.ssh/' ~ guid ~ 'key.pem' }}"
     scm:
@@ -59,7 +58,7 @@
         playbook: web_infrastructure.yml
         project: Webops Git Repo
         credential: Lab Credentials
-        limit: node3.{{ guid }}.internal
+        limit: node1.{{ guid }}.internal
     - name: Create Web Dev Template
       ansible.controller.job_template:
         name: Web App Deploy
@@ -70,4 +69,4 @@
         playbook: install_node_app.yml
         project: Webdev Git Repo
         credential: Lab Credentials
-        limit: node3.{{ guid }}.internal
+        limit: node1.{{ guid }}.internal
