@@ -70,3 +70,7 @@
         project: Webdev Git Repo
         credential: Lab Credentials
         limit: node1.{{ guid }}.internal
+    - name: Disable TechPreview UI
+      ansible.controller.settings:
+        name: UI_NEXT
+        value: "false"
