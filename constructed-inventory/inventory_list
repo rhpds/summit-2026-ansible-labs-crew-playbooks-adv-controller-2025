@@ -44,7 +44,10 @@
                 "architecture":"arm"
             },
             "cloud7.dev.cloud.example.com":{
-                "type":"web",
+                "type": [
+                    "web",
+                    "application"
+                ],
                 "architecture":"x86_64"
             }
         }
