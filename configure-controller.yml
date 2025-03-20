@@ -16,7 +16,7 @@
       - name: Webdev Git Repo
         url: https://gitlab.com/ansible-labs-crew/playbooks-dev.git
       - name: Lab Project Repo
-        url: https://gitlab.com/ansible-labs-crew/playbooks-adv-controller.git
+        url: https://gitlab.com/ansible-labs-crew/playbooks-adv-controller-2025.git
 
   tasks:
     - name: Create an inventory
