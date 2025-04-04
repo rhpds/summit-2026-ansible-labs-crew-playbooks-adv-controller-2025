@@ -1,7 +1,14 @@
 #!/bin/bash
 
+LOCAL_URL=https://bastion.example.com:488/labuser
+
 if [ "$1" == "--list" ] ; then
-    curl -sS https://gitlab.com/ansible-labs-crew/playbooks-adv-controller/-/raw/main/constructed-inventory/inventory_list
+    if curl -kI --fail ${LOCAL_URL} >/dev/null 2>&1
+    then
+        curl -ksS ${LOCAL_URL}/playbooks-adv-controller/raw/branch/main/constructed-inventory/inventory_list
+    else
+        curl -sS https://gitlab.com/ansible-labs-crew/playbooks-adv-controller-2025/-/raw/main/constructed-inventory/inventory_list
+    fi
 elif [ "$1" == "--host" ]; then
     echo '{"_meta": {"hostvars": {}}}'
 else
