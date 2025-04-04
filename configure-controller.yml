@@ -19,6 +19,19 @@
         url: https://gitlab.com/ansible-labs-crew/playbooks-adv-controller-2025.git
 
   tasks:
+    - name: Use local Gitea if we can locate it
+      ansible.builtin.set_fact:
+        scm:
+          - name: Webops Git Repo
+            url: https://{{ targethost }}:{{ gitea_web_ui_port }}/{{ lab_username }}/playbooks-ops.git
+          - name: Webdev Git Repo
+            url: https://{{ targethost }}:{{ gitea_web_ui_port }}/{{ lab_username }}/playbooks-dev.git
+          - name: Lab Project Repo
+            url: https://{{ targethost }}:{{ gitea_web_ui_port }}/{{ lab_username }}/playbooks-adv-controller.git
+      when:
+        - targethost is defined
+        - gitea_web_ui_port is defined
+        - lab_username is defined
     - name: Create an inventory
       ansible.controller.inventory:
         name: Lab inventory
