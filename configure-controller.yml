@@ -89,8 +89,3 @@
         project: Webdev Git Repo
         credential: Lab Credentials
         limit: node1.example.com
-
-    - name: Disable Tech Preview UI
-      ansible.controller.settings:
-        name: UI_NEXT
-        value: "false"
