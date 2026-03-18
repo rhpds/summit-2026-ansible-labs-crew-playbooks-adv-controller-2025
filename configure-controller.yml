@@ -6,9 +6,9 @@
   vars:
     guid: "{{ lookup('ansible.builtin.env', 'GUID') }}"
     managed_nodes:
-      - node1.example.com
-      - node2.example.com
-    ssh_username: "ec2-user"
+      - node1
+      - node2
+    ssh_username: "lab-user"
     ssh_key_file: "{{ '~/.ssh/' ~ guid ~ 'key.pem' }}"
     scm:
       - name: Webops Git Repo
@@ -76,7 +76,7 @@
         playbook: web_infrastructure.yml
         project: Webops Git Repo
         credential: Lab Credentials
-        limit: node1.example.com
+        limit: node1
 
     - name: Create Web Dev Template
       ansible.controller.job_template:
@@ -88,4 +88,4 @@
         playbook: install_node_app.yml
         project: Webdev Git Repo
         credential: Lab Credentials
-        limit: node1.example.com
+        limit: node1
