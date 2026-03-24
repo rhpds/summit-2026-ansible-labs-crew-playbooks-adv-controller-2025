@@ -1,0 +1,19 @@
+---
+
+- name: Remove workflow template from automation controller
+  hosts: localhost
+  become: false
+  gather_facts: false
+
+  vars:
+    managed_nodes:
+      - node1
+      - node2
+
+  tasks:
+
+    - name: Remove Workflow Job Template
+      ansible.controller.workflow_job_template:
+        name: Deploy Webapplication
+        organization: Default
+        state: absent
