@@ -1,0 +1,60 @@
+---
+- name: Make sure the job templates have been created
+  ansible.builtin.import_playbook: configure-controller.yml
+
+- name: Add workflow template to automation controller
+  hosts: localhost
+  become: false
+  gather_facts: false
+
+  vars:
+    managed_nodes:
+      - node1
+      - node2
+
+  tasks:
+
+    - name: Create Workflow Job Template
+      ansible.controller.workflow_job_template:
+        name: Deploy Webapplication
+        organization: Default
+        destroy_current_nodes: true
+        state: present
+        workflow_nodes:
+          - identifier: Web Infra Deploy
+            name: Web Infra Deploy
+            unified_job_template:
+              name: Web Infra Deploy
+              organization:
+                name: Default
+              type: job_template
+            related:
+              success_nodes:
+                - identifier: Web App Deploy
+          - identifier: Web App Deploy
+            unified_job_template:
+              name: Web App Deploy
+              organization:
+                name: Default
+              type: job_template
+        survey_enabled: false  # else it becomes difficult to be idempotent
+      tags: create
+
+    - name: Run Workflow Job Template
+      ansible.controller.workflow_launch:
+        name: Deploy Webapplication
+        organization: Default
+        wait: true
+      tags: launch
+
+    - name: Check result of workflow run
+      ansible.builtin.uri:
+        url: "http://{{ managed_nodes[0] }}/nodejs"
+        method: GET
+        return_content: true
+      register: __uri_result
+      failed_when: "'Hello world!' not in __uri_result.content"
+      until: __uri_result.status == 200
+      retries: 10
+      delay: 3
+      tags: check
