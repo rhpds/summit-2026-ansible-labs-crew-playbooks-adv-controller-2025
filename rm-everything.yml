@@ -1,0 +1,9 @@
+---
+- name: Make sure the dynamic inventory has been removed
+  ansible.builtin.import_playbook: rm-dyn-inventory.yml
+
+- name: Make sure the workflow template has been removed
+  ansible.builtin.import_playbook: rm-workflow-template.yml
+
+- name: Make sure the basis has been removed
+  ansible.builtin.import_playbook: unconfigure-controller.yml
