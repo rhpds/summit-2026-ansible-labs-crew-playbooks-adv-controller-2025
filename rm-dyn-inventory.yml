@@ -1,0 +1,14 @@
+---
+- name: Remove dynamic inventory from automation controller
+  hosts: localhost
+  become: false
+  gather_facts: false
+
+  tasks:
+
+    - name: Remove (normal) inventory
+      ansible.controller.inventory:
+        name: Cloud inventory
+        organization: Default
+        state: absent
+      tags: rm

@@ -1,0 +1,13 @@
+---
+- name: Make sure the basis has been configured
+  ansible.builtin.import_playbook: configure-controller.yml
+
+- name: Make sure the workflow template has been added
+  ansible.builtin.import_playbook: add-workflow-template.yml
+  vars:
+    exclude_configure: true
+
+- name: Make sure the dynamic inventory has been added
+  ansible.builtin.import_playbook: add-dyn-inventory.yml
+  vars:
+    exclude_configure: true

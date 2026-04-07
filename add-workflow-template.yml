@@ -1,6 +1,7 @@
 ---
 - name: Make sure the job templates have been created
-  ansible.builtin.import_playbook: configure-controller.yml
+  ansible.builtin.import_playbook: "configure-controller.yml"
+  when: exclude_configure is not defined
 
 - name: Add workflow template to automation controller
   hosts: localhost

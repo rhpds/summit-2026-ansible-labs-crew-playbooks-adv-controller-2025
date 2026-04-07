@@ -1,0 +1,45 @@
+---
+- name: Unconfigure automation controller
+  hosts: localhost
+  become: false
+  gather_facts: false
+  vars:
+    scm:
+      - name: Webops Git Repo
+      - name: Webdev Git Repo
+      - name: Lab Project Repo
+
+  tasks:
+
+    - name: Remove Web Dev Template
+      ansible.controller.job_template:
+        name: Web App Deploy
+        organization: Default
+        state: absent
+
+    - name: Remove Web Infra Template
+      ansible.controller.job_template:
+        name: Web Infra Deploy
+        organization: Default
+        state: absent
+
+    - name: Remove Machine Credentials
+      ansible.controller.credential:
+        name: Lab Credentials
+        organization: Default
+        credential_type: Machine
+        state: absent
+
+    - name: Remove Projects
+      ansible.controller.project:
+        name: "{{ item.name }}"
+        organization: Default
+        state: absent
+      loop:
+        "{{ scm }}"
+
+    - name: Remove inventory
+      ansible.controller.inventory:
+        name: Lab inventory
+        organization: Default
+        state: absent
