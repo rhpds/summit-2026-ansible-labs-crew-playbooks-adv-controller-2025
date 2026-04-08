@@ -88,3 +88,14 @@
         project: Webdev Git Repo
         credential: Lab Credentials
         limit: node1
+
+    - name: Create RHEL timeserver Template
+      ansible.controller.job_template:
+        name: RHEL / Update RHEL Time Servers
+        organization: Default
+        state: present
+        inventory: Lab inventory
+        become_enabled: true
+        playbook: update_rhel_time_server.yml
+        project: Lab Project Repo
+        credential: Lab Credentials
